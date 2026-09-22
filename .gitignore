@@ -1,0 +1,13 @@
+# Ambienti virtuali
+.venv/
+env/
+__pycache__/
+*.pyc
+
+# Artefatti di simulazione e compilazione
+sim_build/
+obj_dir/
+*.vcd
+*.fst
+results.xml
+*.log
