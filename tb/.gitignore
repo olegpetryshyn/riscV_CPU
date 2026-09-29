@@ -1,0 +1,28 @@
+# Output di compilazione Verilator / Cocotb
+sim_build/
+results.xml
+*.vcd
+*.fst
+
+# File binari e intermedi della toolchain RISC-V
+*.o
+*.bin
+*.elf
+
+# Cache Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Ambiente virtuale Python
+.venv/
+env/
+venv/
+
+# VS Code ed editor
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+*.swp
+*~

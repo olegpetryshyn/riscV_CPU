@@ -30,7 +30,7 @@
       localparam OPC_LOAD   = 7'b0000011;
       localparam OPC_STORE  = 7'b0100011;
       localparam OPC_BRANCH = 7'b1100011;
-      
+      localparam OPC_LUI    = 7'b0110111;
 
 
 
@@ -82,10 +82,6 @@
             mem_to_reg  =  '1;
             reg_write   =  '1;
             op_alu = ALU_ADD;  // the only operation needed to load a parameter
-
-            
-
-
       end
       OPC_STORE: 
       begin
@@ -101,14 +97,23 @@
             op_alu      =  ALU_SUB; // to confront if equal
 
       end
-      default: begin
-                alu_sel    = 1'b0;
-                mem_to_reg = 1'b0;
-                reg_write  = 1'b0;
-                mem_write  = 1'b0;
-                branch     = 1'b0;
-                op_alu     = ALU_ADD;
-            end
+      OPC_LUI:
+      begin
+            alu_sel  ='1;
+            reg_write   =  '1;
+            op_alu   =ALU_LUI;
+      end
+      default: 
+      begin
+            alu_sel    = 1'b0;
+            mem_to_reg = 1'b0;
+            reg_write  = 1'b0;
+            mem_write  = 1'b0;
+            branch     = 1'b0;
+            op_alu     = ALU_ADD;
+      end
+
+
    endcase
    end
 

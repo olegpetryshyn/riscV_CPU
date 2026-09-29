@@ -4,7 +4,7 @@
 // from the control unit. It contains internal wires to connect each module.  
 //==========================================================================================
 
-module rv321_core   import isa_pkg::*; 
+module rv32I_core   import isa_pkg::*; 
 (
     input  logic            clk,            //  external clk
     input  logic            rset_n,          //  reset

@@ -1,3 +1,9 @@
+//==========================================================================================
+// name: data_memory
+// function: describes the behaviour of the instructions contained in 
+// their dedicated memory.
+// using $readmem to read from the hex file (compiled from the )
+//==========================================================================================
 
 module instruction_memory import isa_pkg::*;
 (

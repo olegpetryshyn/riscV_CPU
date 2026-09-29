@@ -4,7 +4,8 @@
 // function: module connecting core, instruction 
 // memory, and data memory.
 //==========================================================================================
-module rv321_top import isa_pkg::*;(
+
+module rv32I_top import isa_pkg::*;(
 
     // the only external outputs needed are the clk and reset signals
     input logic clk,
@@ -33,7 +34,7 @@ logic dmem_we;
 
 
 // datapath+ control unit core instance 
-rv321_core instancecore (
+rv32I_core instancecore (
     .clk (clk),
     .rset_n(rset_n),
     .pc (pc),

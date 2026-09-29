@@ -35,7 +35,8 @@ package isa_pkg;
         ALU_AND = 4'b0010,      // a & b
         ALU_OR  = 4'b0011,      // a | b
         ALU_XOR = 4'b0100,      // a ^ b
-        ALU_SLT = 4'b0101       // a < b
+        ALU_SLT = 4'b0101,      // a < b
+        ALU_LUI = 4'b0110       // b<<12
     }opcode_alu_e;
 
 endpackage

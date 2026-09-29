@@ -1,13 +1,30 @@
-# Ambienti virtuali
-.venv/
-env/
-__pycache__/
-*.pyc
-
-# Artefatti di simulazione e compilazione
+cat << 'EOF' > .gitignore
+# Output di compilazione Verilator / Cocotb
 sim_build/
-obj_dir/
+results.xml
 *.vcd
 *.fst
-results.xml
-*.log
+
+# File binari e intermedi della toolchain RISC-V
+*.o
+*.bin
+*.elf
+
+# Cache Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Ambiente virtuale Python
+.venv/
+env/
+venv/
+
+# VS Code ed editor
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+*.swp
+*~
+EOF

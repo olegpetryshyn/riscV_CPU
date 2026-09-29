@@ -1,3 +1,12 @@
+//==========================================================================================
+// name: data_memory
+// function: describes the behaviour of the memory containing data.
+// It is divided in 2 parts:
+// 1) Asyncronous reading (the data memory is always read)
+// 2) Syncronous writing (the data memory is written on only if the write 
+// enable is set)
+//==========================================================================================
+
 module data_memory import isa_pkg::*;
 (
     input logic clk,

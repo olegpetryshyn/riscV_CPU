@@ -1,7 +1,6 @@
-
 //==========================================================================================
 // name: ALU_32bit
-// function: describes the ALU functions
+// function: describes the ALU functions 
 //==========================================================================================
 
 
@@ -30,7 +29,7 @@ module ALU_32bit import isa_pkg::*;
         ALU_OR:  out = a|b;
         ALU_XOR: out = a^b;
         ALU_SLT: out = ($signed(a)< $signed(b) ) ? 32'd1: 32'd0;
-
+        ALU_LUI: out = b;
         default: out = 32'b0;
     endcase
  end
