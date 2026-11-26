@@ -1,30 +1,13 @@
-cat << 'EOF' > .gitignore
-# Output di compilazione Verilator / Cocotb
-sim_build/
-results.xml
-*.vcd
-*.fst
-
-# File binari e intermedi della toolchain RISC-V
-*.o
-*.bin
-*.elf
-
-# Cache Python
-__pycache__/
-*.py[cod]
-*$py.class
-.pytest_cache/
-
-# Ambiente virtuale Python
+# Ambienti virtuali
 .venv/
 env/
-venv/
+__pycache__/
+*.pyc
 
-# VS Code ed editor
-.vscode/*
-!.vscode/settings.json
-!.vscode/tasks.json
-*.swp
-*~
-EOF
+# Artefatti di simulazione e compilazione
+sim_build/
+obj_dir/
+*.vcd
+*.fst
+results.xml
+*.log 
