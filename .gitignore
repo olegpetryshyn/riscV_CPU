@@ -11,3 +11,16 @@ obj_dir/
 *.fst
 results.xml
 *.log 
+# Verilator / Cocotb build artifacts
+obj_dir/
+sim_build/
+results.xml
+*.vcd
+*.fst
+
+# Python / Environment
+__pycache__/
+.venv/
+
+# Security
+.ssh/
