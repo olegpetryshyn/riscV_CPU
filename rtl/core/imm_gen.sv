@@ -2,13 +2,13 @@
 // ===============================================================================================
 // file name: imm_gen ==> immediate generator
 // function: extracts the constant from each tipe of file based on the format described in the 
-// RV321 base integer instructions
+// RV32I base integer instructions
 // ===============================================================================================
 
 
 /*
  * ==============================================================================
- * RISC-V (RV32I) CORE INSTRUCTION FORMATS (from risk v green card)
+ * RISC-V (RV32I) CORE INSTRUCTION FORMATS (from RISC-V green card)
  * ==============================================================================
  *
  *  Bit:   31           25 24     20 19     15 14    12 11          7 6          0
@@ -35,18 +35,15 @@
  
 module imm_gen   import isa_pkg::*; 
     (
-    input logic [31:0] inst,
-    output logic [31:0] imm
+    input logic [XLEN-1:0] inst,
+    output logic [XLEN-1:0] imm
     );
-
-
-    import isa_pkg::*; 
 
     always_comb begin
 
         case (opcode_e'(inst [6:0]))  // opcode extraction from the first 7 bits (cast enum)
             
-            // I type: the LSB is set to zero (in accordance to rhe 2nd point in the risk V RV321 reference data)
+            // I type: the LSB is set to zero (in accordance to rhe 2nd point in the risk V RV32I reference data)
             
             OPCODE_OP_IMM,
             OPCODE_LOAD,
@@ -60,7 +57,9 @@ module imm_gen   import isa_pkg::*;
             OPCODE_JAL: imm = {{12{inst[31]}},inst[19:12],inst[20],inst[30:21],1'b0};  //12+8+1+10+1 = 32 bits                    
             // U type (upper bits are carried, lower bits are set to 0)
             OPCODE_LUI: imm = {inst[31:12],12'b0};   // 20+12 = 32 bits    
-
+            // UJ type (upper bits are carried, lower bits of (rs1 + imm) & ~1 are set to 0)
+            OPCODE_AUIPC: imm = {inst[31:12],12'b0 };   // 20+12 = 32 bits
+            
             default: imm = '0;      // default case for other type of instructions returns 32 bit at 0
         endcase 
 

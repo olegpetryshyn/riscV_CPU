@@ -7,7 +7,6 @@
 
 module instruction_memory import isa_pkg::*;
 (
-   
     input   logic [XLEN-1:0] address,        // connected with PC
     output logic [XLEN-1:0] instruction     // connected with inst  
 );

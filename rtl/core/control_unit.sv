@@ -35,7 +35,7 @@
       // tipe of implementation
 
    always_comb begin
-      // before starting with the cases, it is better to reset all control values
+      // before starting with the cases, it is good practice to reset all control values
       alu_src_a   =  '0;
       alu_sel     =  '0;  
       result_src  =  2'b00;
@@ -47,7 +47,8 @@
       op_alu      =  ALU_ADD; 
 
    case (opcode)
-      OPCODE_OP:  // R-type operation chosen
+
+      OPCODE_OP: 
       begin
             alu_sel     =  '0;  
             reg_write   =  '1;
@@ -55,7 +56,7 @@
                   3'b000: op_alu = (funct7[5])? ALU_SUB: ALU_ADD; // funct seven distinguishes between sub and sum
                   3'b001: op_alu = ALU_SLL;
                   3'b010: op_alu = ALU_SLT;
-                  3'b011: op_alu = ALU_SLT; // unsigned comparison
+                  3'b011: op_alu = ALU_SLTU;
                   3'b100: op_alu = ALU_XOR;
                   3'b101: op_alu = (funct7[5])? ALU_SRA: ALU_SRL; // funct seven distinguishes between srl and sra
                   3'b110: op_alu = ALU_OR;
@@ -63,7 +64,8 @@
                   default: op_alu = ALU_ADD; // in all other cases 
             endcase
       end
-      OPCODE_OP_IMM: // I-type arithmetic operations
+
+      OPCODE_OP_IMM: 
       begin
             alu_sel     =  '1;   // second operand is an immediate
             reg_write   =  '1;
@@ -71,7 +73,7 @@
                   3'b000: op_alu = ALU_ADD; 
                   3'b001: op_alu = ALU_SLL;
                   3'b010: op_alu = ALU_SLT;
-                  3'b011: op_alu = ALU_SLT; // unsigned comparison
+                  3'b011: op_alu = ALU_SLTU; 
                   3'b100: op_alu = ALU_XOR;
                   3'b101: op_alu = (funct7[5])? ALU_SRA: ALU_SRL; // funct seven distinguishes between srl and sra   
                   3'b110: op_alu = ALU_OR;
@@ -79,6 +81,7 @@
                   default: op_alu = ALU_ADD;     
             endcase
       end
+
       OPCODE_LOAD: 
       begin
             alu_sel     =  '1;   // using immediate as an offset
@@ -132,6 +135,7 @@
       begin
             alu_sel     =  '1;  
             reg_write   =  '0;
+            op_alu      =  ALU_ADD;
       end
       OPCODE_FENCE:
       begin

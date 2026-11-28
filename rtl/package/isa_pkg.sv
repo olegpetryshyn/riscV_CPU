@@ -11,7 +11,7 @@ package isa_pkg;
     // local parameters
     localparam int XLEN = 32; //registers lenght
     localparam int REG_ADDR_WIDTH = 5; // lenght of the register pointer
-    localparam int MEM_DEPTH = 100; // memory depth in words
+    localparam int MEM_DEPTH = 4096; // memory depth in words
 
     // instruction type definitions
 
@@ -21,8 +21,8 @@ package isa_pkg;
         OPCODE_LOAD     = 7'b0000011, // I-Type load (lw)
         OPCODE_STORE    = 7'b0100011, // S-Type store (sw)
         OPCODE_BRANCH   = 7'b1100011, // B-Type branch (beq, bne, blt)
-        OPCODE_JAL      = 7'b1101111, // J-Type unconditional jump
-        OPCODE_JALR     = 7'b1100111, // I-Type indirect jump
+        OPCODE_JAL      = 7'b1101111, // J-Type Jump and Link
+        OPCODE_JALR     = 7'b1100111, // I-Type Jump and Link Register (last bit forced to 0)
         OPCODE_LUI      = 7'b0110111,  // U-Type load upper immediate 
         OPCODE_AUIPC    = 7'b0010111,  // U-Type add upper immediate to pc
         OPCODE_SYSTEM   = 7'b1110011,  // I-Type system instructions (ecall, ebreak)
@@ -51,8 +51,10 @@ package isa_pkg;
         ALU_AUIPC = 4'b0111,    // a + b<<12
         ALU_SLL = 4'b1000,      // a << b
         ALU_SRL = 4'b1001,      // a >> b
-        ALU_SRA = 4'b1010,      // a >>> b
+        ALU_SRA = 4'b1010,      // a >>>b
+        ALU_SLTU = 4'b1011,     // a < b (unsigned comparison)
         ALU_NOP = 4'b1111       // no operation (Used for stalling if pipeline is implemented) 
+       
     }opcode_alu_e;
 
 endpackage
