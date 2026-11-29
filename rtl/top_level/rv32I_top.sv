@@ -27,7 +27,7 @@ logic [XLEN-1:0] dmem_rdata;
 logic [XLEN-1:0] dmem_wdata;
 logic [XLEN-1:0] dmem_addr;
 logic dmem_we;
-
+logic [2:0]dmem_funct3;
 //-----------------------------------------------------------------
 // modules instances
 //-----------------------------------------------------------------
@@ -42,11 +42,12 @@ rv32I_core instancecore (
     .dmem_addr(dmem_addr),
     .dmem_rdata(dmem_rdata),
     .dmem_wdata(dmem_wdata),
-    .dmem_we(dmem_we)
+    .dmem_we(dmem_we),
+    .dmem_funct3(dmem_funct3)
 );
 
 // instruction memory instance
-instruction_memory insranceinstmem(
+instruction_memory instanceinstmem(
     .instruction(inst),
     .address(pc)
 );
@@ -58,7 +59,8 @@ data_memory instancedatamem(
     .we(dmem_we),
     .address(dmem_addr),
     .rdata(dmem_rdata),
-    .wdata(dmem_wdata)
+    .wdata(dmem_wdata),
+    .funct3(dmem_funct3)
 );
 
 

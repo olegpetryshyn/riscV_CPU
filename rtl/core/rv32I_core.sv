@@ -1,6 +1,6 @@
 //==========================================================================================
 // name: rtv321_core
-// function: connects all the other modules together, receiving the inputs necessary 
+// function: connects all datapath modules together, receiving the inputs necessary 
 // from the control unit. It contains internal wires to connect each module.  
 //==========================================================================================
 
@@ -14,7 +14,8 @@
     output logic [XLEN-1:0] dmem_addr,      //  write address in memory
     output logic [XLEN-1:0] dmem_wdata,     //  write data in memory
     output logic            dmem_we,        //  write enable 
-    output logic [2:0]      dmem_funct3
+    output logic [2:0]      dmem_funct3     //  to distinguish operation type 
+                                            //  used in data memory
  );
 
 //-----------------------------------------------------------------------------

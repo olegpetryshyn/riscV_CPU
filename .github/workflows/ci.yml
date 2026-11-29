@@ -1,0 +1,30 @@
+name: RISC-V Architecture Tests
+
+on:
+	push:
+	pull_request:
+	workflow_dispatch:
+
+permissions:
+	contents: read
+
+jobs:
+	arch-test:
+		name: Run RISC-V architectural tests
+		runs-on: ubuntu-latest
+		timeout-minutes: 30
+
+		steps:
+			- name: Check out repository
+				uses: actions/checkout@v4
+				with:
+					submodules: recursive
+
+			- name: Install RTL simulator and RISC-V toolchain
+				run: |
+					sudo apt-get update
+					sudo apt-get install --no-install-recommends -y \
+						make verilator gcc-riscv64-unknown-elf binutils-riscv64-unknown-elf
+
+			- name: Run architectural tests
+				run: make arch-test
