@@ -17,7 +17,7 @@ This project implements a **single-cycle** CPU based on the RISC-V **RV32I** arc
 
 The following image shows the complete datapath of the single-cycle CPU.
 
-The CPU uses a Harvard architecture (instead of a Von Neumann one). This choice is necessary for a single-cycle implementation: the instruction and its data must be accessed within a single clock cycle, which is not possible if instruction and data memory are not separate.
+The CPU uses a Harvard architecture (instead of a Von Neumann one). This choice is necessary for a single-cycle implementation: the instruction and its data must be accessed within a single clock cycle.
 
 <p align="center">
   <img src="docs/Datapath Single cycle.svg" alt="RISC-V RV32I Single-Cycle Datapath" width="850"/>
@@ -27,49 +27,49 @@ The CPU uses a Harvard architecture (instead of a Von Neumann one). This choice 
 
 The files of the repository are divided into:
 
-- `rtl/`: SystemVerilog source files
-- `tb/`: testbench
-- `docs/`: datapath diagram and waveform screenshots
+- rtl/: SystemVerilog source files
+- tb/: testbench
+- docs/: datapath diagram and waveform screenshots
 
 ## RTL
 
 The hardware description language used is **SystemVerilog**, chosen for its ease of use and industry recognition.
 
-The code structure starts from the top level `rv32I_top`, which instantiates the core (`rv32I_core`) and the memories. The core is the heart of the project: it contains instances of all the logic described in the datapath and in the control unit. Its components are:
+The code structure starts from the top level rv32I_top, which instantiates the core (rv32I_core) and the memories. The core is the heart of the project: it contains instances of all the logic described below.
 
-- `ALU`: the arithmetic logic unit, which supports the following operations:
-  - `ALU_ADD`: addition
-  - `ALU_SUB`: subtraction
-  - `ALU_AND`: bitwise AND
-  - `ALU_OR`: bitwise OR
-  - `ALU_XOR`: bitwise XOR
-  - `ALU_SLT`: signed comparison (set if less than)
-  - `ALU_LUI`: passes through the second operand only; used by the Load Upper Immediate operation
-- `control_unit`: receives the instruction from the `instruction_memory` and outputs the necessary control signals
-- `immediate_generator`: extracts the immediate from the instruction; the position of the immediate bits depends on the instruction type
-- `program_counter`: pointer to the next instruction, with branch support
-- `register_file`: the registers used for temporary data manipulation
-- `rv32I_core`: instantiates all the other components and connects the logic together
+- ALU: the arithmetic logic unit, which supports the following operations:
+  - ALU_ADD: addition
+  - ALU_SUB: subtraction
+  - ALU_AND: bitwise AND
+  - ALU_OR: bitwise OR
+  - ALU_XOR: bitwise XOR
+  - ALU_SLT: signed comparison (set if less than)
+  - ALU_LUI: passes through the second operand only; used by the Load Upper Immediate operation
+- control_unit: receives the instruction from the instruction_memory and outputs the necessary control signals
+- immediate_generator: extracts the immediate from the instruction; the position of the immediate bits depends on the instruction type
+- program_counter: pointer to the next instruction, with branch support
+- register_file: the registers used for temporary data manipulation
+- rv32I_core: instantiates all the other components and connects the logic together
 
 The memory is divided into:
 
-- `instruction_memory`: contains the instructions from which the control unit generates the control signals
-- `data_memory`: contains the operands used by the instructions
+- instruction_memory: contains the instructions from which the control unit generates the control signals
+- data_memory: contains the operands used by the instructions
 
-All the common definitions used across different instances are in the ISA package (`isa_pkg.sv`).
+All the common definitions used across different instances are in the ISA package (isa_pkg.sv).
 
 ### Supported instructions
 
 This project does not implement all the instruction types expected by a full RV32I implementation. The instruction types defined in the ISA package are:
 
-- **R-type**
-- **I-type** (immediate)
-- **I-type** (load)
-- **S-type** (store)
-- **B-type** (branches)
-- **J-type** (unconditional jumps)
-- **I-type** (indirect jumps)
-- **U-type**
+- R-type
+- I-type (immediate)
+- I-type (load)
+- S-type (store)
+- B-type (branches)
+- J-type (unconditional jumps)
+- I-type (indirect jumps)
+- U-type
 
 These correspond to the supported instructions.
 
@@ -77,18 +77,18 @@ These correspond to the supported instructions.
 
 The CPU is tested using cocotb (Python). The script simulates a clock source and checks the results produced by the RTL logic, which executes a hex program derived from the assembly test program.
 
-The files in the testbench folder (`tb/`) are:
+The files in the testbench folder (tb/) are:
 
-- `makefile`: contains the information needed to run the simulation, including references to:
+- makefile: contains the information needed to run the simulation, including references to:
   - the program used for the simulation
   - the tool used for trace visualisation
   - all the RTL files to be tested
   - the cocotb Python script
   - the RTL top level
-- `test_top.py`: the Python script that generates the clock and compares the CPU output with the expected results
-- `test_program.s`: the test program, written in RISC-V assembly
-- `program.hex`: the test program converted to hexadecimal
-- `test_results`: the results of the test run
+- test_top.py: the Python script that generates the clock and compares the CPU output with the expected results
+- test_program.s: the test program, written in RISC-V assembly
+- program.hex: the test program converted to hexadecimal
+- test_results: the results of the test run
 
 ## Running the simulation
 
@@ -98,6 +98,7 @@ The files in the testbench folder (`tb/`) are:
 - [Verilator](https://www.veripool.org/verilator/)
 - [cocotb](https://www.cocotb.org/)
 - [GTKWave](https://gtkwave.sourceforge.net/) (optional, to view waveforms)
+
 
 ### Quick start
 
