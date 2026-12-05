@@ -114,13 +114,13 @@ cd tb
 make
 ```
 
-`make` compiles the RTL (`rtl/package/isa_pkg.sv` and `rtl/core/*.sv`) with Verilator, using `rv32I_top` as top module, and runs the cocotb testbench `test_top.py`.
+make compiles the RTL (rtl/package/isa_pkg.sv and rtl/core/*.sv) with Verilator, using rv32I_top as top module, and runs the cocotb testbench test_top.py.
 
-At the end, cocotb prints a summary table: a passing run shows `PASS` for every test and `FAIL=0`.
+At the end, cocotb prints a summary table: a passing run shows **PASS** for every test and** FAIL=0**.
 
 ### Viewing the waveform
 
-Open the waveform file generated in `tb/` with GTKWave:
+Open the waveform file generated in tb/ with GTKWave:
 
 ```bash
 gtkwave <waveform file>
@@ -142,13 +142,13 @@ Simulation waveform generated with Verilator and cocotb, showing the execution o
 
 - **Clock frequency:** 50 MHz (20 ns cycle time)
 - **Memory transactions highlighted:**
-  - 200 ns – 220 ns (`SW`): data memory write (`dmem_we = 1`) to address `0x00001008` with data `0x00000005`
-  - 220 ns – 240 ns (`LW`): single-cycle memory load (`mem_to_reg = 1`) returning `0x00000005` on `dmem_rdata`, with register write-back (`reg_write = 1`)
+  - 200 ns – 220 ns (SW): data memory write (dmem_we = 1) to address 0x00001008 with data 0x00000005
+  - 220 ns – 240 ns (LW): single-cycle memory load (mem_to_reg = 1) returning 0x00000005 on dmem_rdata, with register write-back (reg_write = 1)
 
 ## Possible future work
 
-- Pass the `riscv-arch-test` suite for the supported instructions
-- Add a memory handshake (`valid`/`ready`) with stall support
+- Pass the **riscv-arch-test** suite for the supported instructions
+- Add a memory handshake (valid/ready) with stall support
 - Add a CI workflow that runs the tests on every commit
 - FPGA implementation
 - Synthesis results (area, frequency, power) with an open-source flow
