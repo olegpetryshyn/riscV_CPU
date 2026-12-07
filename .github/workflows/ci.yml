@@ -21,7 +21,7 @@ jobs:
           python-version: "3.12"
 
       - name: installing cocotb
-        run: pip install cocotb pytest
+        run: pip install "cocotb<2.0" pytest
 
       - name: running test in the tb directory
         working-directory: tb
