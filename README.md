@@ -3,7 +3,7 @@
 
 This project implements a **single-cycle** CPU based on the RISC-V **RV32I** architecture.
 
-> **Status:** baseline version complete. Not under active development.
+
 
 ## Key Features
 
