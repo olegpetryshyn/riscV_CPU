@@ -10,18 +10,19 @@ jobs:
       - name: repository download
         uses: actions/checkout@v4
 
-      - name: install verilator
+      - name: install verilator (OSS CAD Suite)
         run: |
-          sudo apt-get update
-          sudo apt-get install -y verilator
+          wget -q https://github.com/YosysHQ/oss-cad-suite-build/releases/latest/download/oss-cad-suite-linux-x64.tgz
+          tar -xzf oss-cad-suite-linux-x64.tgz
+          echo "$PWD/oss-cad-suite/bin" >> $GITHUB_PATH
 
-      - name: python configuration
+     - name: python configuration
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
       - name: installing cocotb
-        run: pip install "cocotb<2.0" pytest
+        run: pip install cocotb pytest
 
       - name: running test in the tb directory
         working-directory: tb
