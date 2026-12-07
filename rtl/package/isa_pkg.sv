@@ -16,7 +16,7 @@ package isa_pkg;
     // instruction type definitions
 
     typedef enum logic [6:0] {
-        OPCODE_OP       = 7'b0110011, // R-Type (add, sub, and, or, slt)
+        OPCODE_O7       = 7'b0110011, // R-Type (add, sub, and, or, slt)
         OPCODE_OP_IMM   = 7'b0010011, // I-Type aritmetic operations (addi, andi, slti)
         OPCODE_LOAD     = 7'b0000011, // I-Type load (lw)
         OPCODE_STORE    = 7'b0100011, // S-Type store (sw)
