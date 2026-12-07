@@ -1,7 +1,7 @@
 name: commit_test
 
 run-name: ${{ github.actor }} is running the workflow
-on: [push, pull_request]
+on: [push, pull_request,workflow_dispatch]
 
 jobs:
   install:
