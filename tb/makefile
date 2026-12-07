@@ -1,3 +1,4 @@
+MODULE = $(COCOTB_TEST_MODULES)
 SIM ?= verilator
 TOPLEVEL_LANG ?= verilog
 WAVES ?= 1
