@@ -1,6 +1,28 @@
 name: commit_test
 
-run-name:  ${{username}} is doing the commit
+run-name: ${{ github.actor }} is running the workflow
+on: [push, pull_request]
 
-on: [push]
-		
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - name: repository download
+        uses: actions/checkout@v4
+
+      - name: install verilator
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y verilator
+
+      - name: python configuration
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: installing cocotb
+        run: pip install cocotb pytest
+
+      - name: running test in the tb directory
+        working-directory: tb
+        run: make
