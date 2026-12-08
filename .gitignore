@@ -24,3 +24,12 @@ __pycache__/
 
 # Security
 .ssh/
+
+.venv_riscof/
+obj_dir/
+*.fst
+*.vcd
+__pycache__/
+*:Zone.Identifier
+verification/riscof/riscof_work/
+verification/riscof/riscv-arch-test/

@@ -26,3 +26,18 @@ venv/
 !.vscode/tasks.json
 *.swp
 *~
+cd ~/projects/riscv_cpu
+cat << 'EOF' >> .gitignore
+
+# Ambienti virtuali e build
+.venv_riscof/
+obj_dir/
+*.fst
+*.vcd
+__pycache__/
+*:Zone.Identifier
+
+# File temporanei e suite esterna RISCOF
+verification/riscof/riscof_work/
+verification/riscof/riscv-arch-test/
+EOF
