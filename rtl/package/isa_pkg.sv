@@ -6,7 +6,7 @@
 // 
 //==========================================================================================
 
-package isa_pkg;
+package isa_pkg; 
 
     // local parameters
     localparam int XLEN = 32; //registers lenght
