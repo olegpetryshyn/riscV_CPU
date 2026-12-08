@@ -8,7 +8,7 @@
    // importing isa pakage
    // using XLEN to define the lenght of the imputs & output
 module ALU_32bit import isa_pkg::*;  
-   (
+   ( 
       input    logic    [XLEN-1:0]  a,
       input    logic    [XLEN-1:0]  b,  
       input    opcode_alu_e  ALU_op,       // using the opcode ALU defined in the ISA
