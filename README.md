@@ -1,6 +1,5 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![commit_test](https://github.com/olegpetryshyn/riscV_CPU/actions/workflows/ci.yml/badge.svg)](https://github.com/olegpetryshyn/riscV_CPU/actions/workflows/ci.yml)
-
+![CI](https://github.com/OlegPetryshyn/riscV_CPU/actions/workflows/ci.yml/badge.svg)
 # RISC-V CPU
 
 This project implements a **single-cycle** CPU based on the RISC-V **RV32I** architecture.
