@@ -9,12 +9,13 @@ jobs:
     steps:
       - name: repository download
         uses: actions/checkout@v4
-
+        
       - name: install verilator (OSS CAD Suite)
         run: |
-          wget -q https://github.com/YosysHQ/oss-cad-suite-build/releases/latest/download/oss-cad-suite-linux-x64.tgz
-          tar -xzf oss-cad-suite-linux-x64.tgz
-          echo "$PWD/oss-cad-suite/bin" >> "$GITHUB_PATH"
+          URL=$(curl -s https://api.github.com/repos/YosysHQ/oss-cad-suite-build/releases/latest | jq -r '.assets[] | select(.name | test("oss-cad-suite-linux-x64-.*\\.tgz$")) | .browser_download_url')
+          wget -q "$URL" -O oss-cad-suite.tgz
+          tar -xzf oss-cad-suite.tgz
+          echo "$PWD/oss-cad-suite/bin" >> $GITHUB_PATH
 
       - name: python configuration
         uses: actions/setup-python@v5
