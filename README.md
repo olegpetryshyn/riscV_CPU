@@ -11,7 +11,7 @@ This project implements a **single-cycle** CPU based on the RISC-V **RV32I** arc
 - **ISA**: subset of RV32I (see [Supported instructions](#supported-instructions))
 - **Microarchitecture**: single-cycle Harvard, with separate instruction and data memories
 - **HDL**: SystemVerilog
-- **Verification**: **cocotb** testbench on **Verilator**, waveforms viewable in **GTKWave**
+- **Verification**: **cocotb** testbench on **Verilator**, waveforms viewable in **GTKWave**, plus **RISCOF** setup for architectural compliance testing
 - **Clock frequency** in the simulation: 50 MHz (20 ns period)
 
 ## Microarchitecture
@@ -30,6 +30,7 @@ The files of the repository are divided into:
 
 - rtl/: SystemVerilog source files
 - tb/: testbench
+- verification/riscof/: RISCOF configuration and plugins for riscv-arch-test
 - docs/: datapath diagram and waveform screenshots
 
 ## RTL
@@ -87,6 +88,7 @@ The files in the testbench folder (tb/) are:
   - the cocotb Python script
   - the RTL top level
 - test_top.py: the Python script that generates the clock and compares the CPU output with the expected results
+- test_riscof.py: the Python script dedicated to running RISCOF architectural tests
 - test_program.s: the test program, written in RISC-V assembly
 - program.hex: the test program converted to hexadecimal
 - test_results: the results of the test run
@@ -104,7 +106,7 @@ The files in the testbench folder (tb/) are:
 ### Quick start
 
 ```bash
-git clone https://github.com/olegpetryshyn/riscV_CPU.git
+git clone [https://github.com/olegpetryshyn/riscV_CPU.git](https://github.com/olegpetryshyn/riscV_CPU.git)
 cd riscV_CPU
 
 python3 -m venv .venv
