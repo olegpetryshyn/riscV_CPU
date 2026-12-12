@@ -35,7 +35,30 @@ The files of the repository are divided into:
 
 ## RTL
 
-The CPU is implemented in SystemVerilog. The top-level `rv32I_top` connects the `rv32I_core` with instruction and data memories. The core contains the ALU (arithmetic, logic, comparisons, shifts, and upper-immediate operations), control unit, immediate generator, program counter, and register file. Shared instruction definitions are in `isa_pkg.sv`.
+The hardware description language used is **SystemVerilog**, chosen for its ease of use and industry recognition.
+
+The code structure starts from the top level rv32I_top, which instantiates the core (rv32I_core) and the memories. The core is the heart of the project: it contains instances of all the logic described below.
+
+- ALU: the arithmetic logic unit, which supports the following operations:
+  - ALU_ADD: addition
+  - ALU_SUB: subtraction
+  - ALU_AND: bitwise AND
+  - ALU_OR: bitwise OR
+  - ALU_XOR: bitwise XOR
+  - ALU_SLT: signed comparison (set if less than)
+  - ALU_LUI: passes through the second operand only; used by the Load Upper Immediate operation
+- control_unit: receives the instruction from the instruction_memory and outputs the necessary control signals
+- immediate_generator: extracts the immediate from the instruction; the position of the immediate bits depends on the instruction type
+- program_counter: pointer to the next instruction, with branch support
+- register_file: the registers used for temporary data manipulation
+- rv32I_core: instantiates all the other components and connects the logic together
+
+The memory is divided into:
+
+- instruction_memory: contains the instructions from which the control unit generates the control signals
+- data_memory: contains the operands used by the instructions
+
+All the common definitions used across different instances are in the ISA package (isa_pkg.sv).
 
 ### Supported instructions
 
@@ -135,3 +158,4 @@ Simulation waveform generated with Verilator and cocotb, showing the execution o
 
 ### License
 This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+
