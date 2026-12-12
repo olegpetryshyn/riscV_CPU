@@ -106,3 +106,13 @@ pip install cocotb
 
 cd tb
 make
+## Possible future work
+
+- Complete and pass the **riscv-arch-test** suite via RISCOF (in progress)
+- Add a memory handshake (valid/ready) with stall support
+- Pipeline the core (5-stage RV32I pipeline with hazard detection and forwarding)
+- FPGA implementation
+- Synthesis results (area, frequency, power) with an open-source flow
+
+### License
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
