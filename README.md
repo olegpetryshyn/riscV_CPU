@@ -106,6 +106,39 @@ pip install cocotb
 
 cd tb
 make
+```
+
+make compiles the RTL (rtl/package/isa_pkg.sv, rtl/core/*.sv, and rtl/top_level/*.sv) with Verilator, using rv32I_top as top module, and runs the cocotb testbench test_top.py.
+
+At the end, cocotb prints a summary table: a passing run shows **PASS** for every test and **FAIL=0**.
+
+### Viewing the waveform
+
+Open the waveform file generated in tb/ with GTKWave:
+
+```bash
+gtkwave <waveform file>
+```
+
+### Cleaning up
+
+```bash
+make clean
+```
+
+## Simulation results
+
+### Baseline single-cycle execution trace
+
+Simulation waveform generated with Verilator and cocotb, showing the execution of the test program:
+
+![Baseline Single-Cycle Waveform](docs/GTKWAVE_traces.jpg)
+
+- **Clock frequency:** 50 MHz (20 ns cycle time)
+- **Memory transactions highlighted:**
+  - 200 ns – 220 ns (SW): data memory write (dmem_we = 1) to address 0x00001008 with data 0x00000005
+  - 220 ns – 240 ns (LW): single-cycle memory load (mem_to_reg = 1) returning 0x00000005 on dmem_rdata, with register write-back (reg_write = 1)
+
 ## Possible future work
 
 - Complete and pass the **riscv-arch-test** suite via RISCOF (in progress)
