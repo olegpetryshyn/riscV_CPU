@@ -143,7 +143,6 @@ Simulation waveform generated with Verilator and cocotb, showing the execution o
 
 - Complete and pass the **riscv-arch-test** suite via RISCOF (in progress)
 - Add a memory handshake (valid/ready) with stall support
-- Pipeline the core (5-stage RV32I pipeline with hazard detection and forwarding)
 - FPGA implementation
 - Synthesis results (area, frequency, power) with an open-source flow
 
