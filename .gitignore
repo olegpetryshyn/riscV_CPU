@@ -1,35 +1,21 @@
-# Ambienti virtuali
+# Python & Virtual Environments
 .venv/
-env/
+.venv_riscof/
 __pycache__/
 *.pyc
 
-# Artefatti di simulazione e compilazione
+# Verilator / Cocotb build & simulation artifacts
 sim_build/
 obj_dir/
 *.vcd
 *.fst
 results.xml
-*.log 
-# Verilator / Cocotb build artifacts
-obj_dir/
-sim_build/
-results.xml
-*.vcd
-*.fst
+*.log
 
-# Python / Environment
-__pycache__/
-.venv/
-
-# Security
-.ssh/
-
-.venv_riscof/
-obj_dir/
-*.fst
-*.vcd
-__pycache__/
-*:Zone.Identifier
+# RISCOF temporary & external files
 verification/riscof/riscof_work/
 verification/riscof/riscv-arch-test/
+
+# OS & Security
+*:Zone.Identifier
+.ssh/
