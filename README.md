@@ -39,14 +39,7 @@ The hardware description language used is **SystemVerilog**, chosen for its ease
 
 The code structure starts from the top level rv32I_top, which instantiates the core (rv32I_core) and the memories. The core is the heart of the project: it contains instances of all the logic described below.
 
-- ALU: the arithmetic logic unit, which supports the following operations:
-  - ALU_ADD: addition
-  - ALU_SUB: subtraction
-  - ALU_AND: bitwise AND
-  - ALU_OR: bitwise OR
-  - ALU_XOR: bitwise XOR
-  - ALU_SLT: signed comparison (set if less than)
-  - ALU_LUI: passes through the second operand only; used by the Load Upper Immediate operation
+- ALU: the arithmetic logic unit
 - control_unit: receives the instruction from the instruction_memory and outputs the necessary control signals
 - immediate_generator: extracts the immediate from the instruction; the position of the immediate bits depends on the instruction type
 - program_counter: pointer to the next instruction, with branch support
