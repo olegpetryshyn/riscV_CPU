@@ -8,7 +8,7 @@ This project implements a **single-cycle** CPU based on the RISC-V **RV32I** arc
 
 ## Key Features
 
-- **ISA**: subset of RV32I (see [Supported instructions](#supported-instructions))
+- **ISA**: RV32I base integer instruction set, 37 of 40 instructions (FENCE, ECALL and EBREAK are not implemented)
 - **Microarchitecture**: single-cycle Harvard, with separate instruction and data memories
 - **HDL**: SystemVerilog
 - **Verification**: **cocotb** testbench on **Verilator**, waveforms viewable in **GTKWave**, plus **RISCOF** setup for architectural compliance testing
@@ -97,7 +97,7 @@ The files in the testbench folder (tb/) are:
 ### Quick start
 
 ```bash
-git clone [https://github.com/olegpetryshyn/riscV_CPU.git](https://github.com/olegpetryshyn/riscV_CPU.git)
+git clone https://github.com/olegpetryshyn/riscV_CPU.git
 cd riscV_CPU
 
 python3 -m venv .venv
@@ -141,7 +141,7 @@ Simulation waveform generated with Verilator and cocotb, showing the execution o
 
 ## Possible future work
 
-- Complete and pass the **riscv-arch-test** suite via RISCOF (in progress)
+- Complete and pass the **riscv-arch-test** suite via RISCOF (in progress; excluding not supported instructions)
 - Add a memory handshake (valid/ready) with stall support
 - FPGA implementation
 - Synthesis results (area, frequency, power) with an open-source flow
