@@ -55,18 +55,16 @@ All the common definitions used across different instances are in the ISA packag
 
 ### Supported instructions
 
-This project does not implement all the instruction types expected by a full RV32I implementation. The instruction types defined in the ISA package are:
+This project implements the base RV32I integer instruction set (excluding system/CSR and fence instructions). The supported instructions defined in the ISA package are:
 
-- R-type
-- I-type (immediate)
-- I-type (load)
-- S-type (store)
-- B-type (branches)
-- J-type (unconditional jumps)
-- I-type (indirect jumps)
-- U-type
-
-These correspond to the supported instructions.
+- R-type: ADD, SUB, SLL, SLT, SLTU, XOR, SRL, SRA, OR, AND
+- I-type (immediate): ADDI, SLTI, SLTIU, XORI, ORI, ANDI, SLLI, SRLI, SRAI
+- I-type (load): LB, LH, LW, LBU, LHU
+- S-type (store): SB, SH, SW
+- B-type (branches): BEQ, BNE, BLT, BGE, BLTU, BGEU
+- J-type (unconditional jumps): JAL
+- I-type (indirect jumps): JALR
+- U-type: LUI, AUIPC
 
 ## Testbench
 
@@ -108,47 +106,3 @@ pip install cocotb
 
 cd tb
 make
-```
-
-make compiles the RTL (rtl/package/isa_pkg.sv and rtl/core/*.sv) with Verilator, using rv32I_top as top module, and runs the cocotb testbench test_top.py.
-
-At the end, cocotb prints a summary table: a passing run shows **PASS** for every test and** FAIL=0**.
-
-### Viewing the waveform
-
-Open the waveform file generated in tb/ with GTKWave:
-
-```bash
-gtkwave <waveform file>
-```
-
-### Cleaning up
-
-```bash
-make clean
-```
-
-## Simulation results
-
-### Baseline single-cycle execution trace
-
-Simulation waveform generated with Verilator and cocotb, showing the execution of the test program:
-
-![Baseline Single-Cycle Waveform](docs/GTKWAVE_traces.jpg)
-
-- **Clock frequency:** 50 MHz (20 ns cycle time)
-- **Memory transactions highlighted:**
-  - 200 ns – 220 ns (SW): data memory write (dmem_we = 1) to address 0x00001008 with data 0x00000005
-  - 220 ns – 240 ns (LW): single-cycle memory load (mem_to_reg = 1) returning 0x00000005 on dmem_rdata, with register write-back (reg_write = 1)
-
-## Possible future work
-
-- Pass the **riscv-arch-test** suite for the supported instructions
-- Add a memory handshake (valid/ready) with stall support
-- Add a CI workflow that runs the tests on every commit
-- FPGA implementation
-- Synthesis results (area, frequency, power) with an open-source flow
-
-### License
-This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
-
