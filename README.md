@@ -11,7 +11,7 @@ This project implements a **single-cycle** CPU based on the RISC-V **RV32I** arc
 - **ISA**: RV32I base integer instruction set, 37 of 40 instructions (FENCE, ECALL and EBREAK are not implemented)
 - **Microarchitecture**: single-cycle Harvard, with separate instruction and data memories
 - **HDL**: SystemVerilog
-- **Verification**: **cocotb** testbench on **Verilator**, waveforms viewable in **GTKWave**, plus **RISCOF** setup for architectural compliance testing
+- **Verification**: **cocotb** testbench on **Verilator**, waveforms viewable in **GTKWave**, plus **RISCOF** setup for architectural compliance testing (in progress)
 - **Clock frequency** in the simulation: 50 MHz (20 ns period)
 
 ## Microarchitecture
