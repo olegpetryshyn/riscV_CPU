@@ -145,7 +145,25 @@ Simulation waveform generated with Verilator and cocotb, showing the execution o
 - Add a memory handshake (valid/ready) with stall support
 - FPGA implementation
 - Synthesis results (area, frequency, power) with an open-source flow
- 
-### License
+
+## Resources
+Hera are listed all the resources used for this project.
+
+### RISC-V Architecture & Design
+- [RISC-V Unprivileged ISA Specification](https://riscv.org/technical/specifications/) — official RV32I instruction set reference
+- [MIT 6.004 Computation Structures (MIT OpenCourseWare)](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/) — foundational course on digital systems, instruction set design, and CPU architecture
+
+### Verification & Tools
+- [Verilator](https://www.veripool.org/verilator/) — open-source SystemVerilog simulator
+- [cocotb — First Steps](https://docs.cocotb.org/en/stable/first_steps.html) — official getting-started guide for Python-based coroutine testbenches
+- [GTKWave](https://gtkwave.sourceforge.net/) — waveform viewer for simulation traces
+- [RISCOF Documentation](https://riscof.readthedocs.io/en/stable/plugins.html) — RISC-V Architectural Test Framework and plugin development guide
+- [riscv-arch-test](https://github.com/riscv-non-isa/riscv-arch-test) — official RISC-V architectural compliance test suite
+
+### Linker Scripts & Toolchain
+- [From Zero to main: Demystifying Firmware Linker Scripts](https://interrupt.memfault.com/blog/how-to-write-linker-scripts-for-firmware/) — practical guide to MEMORY, SECTIONS, and symbol placement
+- [GNU Linker Scripts Documentation](https://sourceware.org/binutils/docs/ld/Scripts.html) — official reference for GNU linker script syntax and commands
+  
+## License
 This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
  
